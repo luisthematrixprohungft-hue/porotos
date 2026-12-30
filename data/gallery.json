@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "filename": "1798658364075-155141.jpg",
+    "originalName": "IMG_20260827_191826.jpg",
+    "caption": "Visita movistar arena 2026",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:19:24.089Z"
+  },
+  {
+    "id": 2,
+    "filename": "1798658719053-168410.jpg",
+    "originalName": "michelala.jpg",
+    "caption": "Llegada de michelada",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:25:19.064Z"
+  },
+  {
+    "id": 3,
+    "filename": "1798658738996-315317.jpg",
+    "originalName": "papudo.jpg",
+    "caption": "Papudo 2025",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:25:39.016Z"
+  },
+  {
+    "id": 4,
+    "filename": "1798658764717-146275.jpg",
+    "originalName": "Rauten.jpg",
+    "caption": "Cita en bicicleta a rauten",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:26:04.718Z"
+  },
+  {
+    "id": 5,
+    "filename": "1798658800396-128846.jpg",
+    "originalName": "sausalito.jpg",
+    "caption": "San Luis vs everton | Viña Del Mar 2026",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:26:40.412Z"
+  }
+]

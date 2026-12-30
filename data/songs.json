@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "filename": "1798657058660-733118.mp3",
+    "originalName": "Kidd Voodoo - VOLVER A COMENZAR.mp3",
+    "cover": null,
+    "title": "Kidd Voodoo - VOLVER A COMENZAR",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T18:57:38.682Z"
+  },
+  {
+    "id": 2,
+    "filename": "1798657432081-204302.mp3",
+    "originalName": "Glup! - Complice Eterno.mp3",
+    "cover": null,
+    "title": "Glup! - Complice Eterno",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:03:52.104Z"
+  },
+  {
+    "id": 3,
+    "filename": "1798657438080-675237.mp3",
+    "originalName": "Los Tres - Un Amor Violento.mp3",
+    "cover": null,
+    "title": "Los Tres - Un Amor Violento",
+    "uploadedBy": "admin",
+    "createdAt": "2026-12-30T19:03:58.114Z"
+  }
+]

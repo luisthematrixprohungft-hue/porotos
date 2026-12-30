@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "$2b$10$l8IhCjQn6fM7p.pVSBLlk.d29IMDqLT3Wp4oFFl53Kqw0C8gfA0fu",
+    "role": "admin",
+    "createdAt": "2026-12-30T18:43:27.055Z"
+  }
+]
