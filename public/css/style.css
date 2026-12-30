@@ -1,0 +1,374 @@
+/* ============================================
+   Sitio Familiar - Estilos (Amarillo & Negro)
+   ============================================ */
+* { box-sizing: border-box; }
+
+:root {
+  --primary: #FFD700;
+  --primary-dark: #1a1a1a;
+  --accent: #FFC000;
+  --text: #FFD700;
+  --bg: #0d0d0d;
+  --card: #1a1a1a;
+  --border: #333333;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; max-width: 1100px; margin: 0 auto; width: 100%; padding: 20px; }
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  background: #000000;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(255,215,0,.25);
+  border-bottom: 2px solid var(--primary);
+}
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.navbar .brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: .5px;
+}
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--primary);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  transition: background .2s;
+  font-weight: 600;
+}
+.nav-links a:hover, .nav-links a.active { background: var(--primary); color: #000; }
+
+/* ---------- Flash messages ---------- */
+.flash {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.flash.success { background: #1a1a00; color: var(--primary); border: 1px solid var(--primary); }
+.flash.error   { background: #1a0000; color: #ff6b6b; border: 1px solid #ff6b6b; }
+
+/* ---------- Contador de relación ---------- */
+.counter-wrap { display: flex; justify-content: center; margin: 20px 0 30px; }
+.counter-card {
+  background: #000;
+  border: 3px solid var(--primary);
+  border-radius: 20px;
+  padding: 24px 30px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(255,215,0,.35);
+  position: relative;
+  overflow: hidden;
+  max-width: 640px;
+  width: 100%;
+}
+.counter-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+.counter-heart { font-size: 2.2rem; color: var(--primary); animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.counter-title { color: var(--primary); margin: 8px 0 16px; font-size: 1.3rem; letter-spacing: 2px; text-transform: uppercase; }
+.counter-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.cnum {
+  background: #111;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 10px 8px;
+  min-width: 78px;
+  display: flex;
+  flex-direction: column;
+}
+.cnum .cval { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+.cnum .clab { font-size: .68rem; color: #999; text-transform: uppercase; letter-spacing: 1px; }
+.counter-sub { margin-top: 16px; color: var(--primary); font-size: 1rem; font-weight: 600; }
+
+/* ---------- Títulos ---------- */
+h1 { color: var(--primary); }
+.section-title {
+  border-left: 5px solid var(--primary);
+  padding-left: 12px;
+  margin: 28px 0 16px;
+  color: var(--primary);
+}
+
+/* ---------- Radio personalizada ---------- */
+.radio-player {
+  background: #111111;
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 22px;
+  color: var(--primary);
+  box-shadow: 0 6px 18px rgba(255,215,0,.15);
+}
+.radio-title { margin: 0 0 12px; font-size: 1.25rem; text-align: center; color: var(--primary); }
+.now-playing {
+  text-align: center;
+  font-size: .95rem;
+  min-height: 20px;
+  margin-bottom: 14px;
+  opacity: .9;
+}
+.radio-controls { display: flex; justify-content: center; gap: 18px; margin-bottom: 16px; }
+.radio-controls button {
+  background: #000;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  border-radius: 50%;
+  width: 56px; height: 56px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255,215,0,.25);
+  transition: transform .15s;
+}
+.radio-controls button:hover { transform: scale(1.08); background: var(--primary); color: #000; }
+.radio-controls button:disabled { opacity: .4; cursor: not-allowed; }
+#shuffleBtn { background: #000; color: var(--primary); }
+.radio-playlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.radio-playlist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.radio-playlist li:hover { background: rgba(255,215,0,.15); }
+.radio-playlist li.active { background: rgba(255,215,0,.25); font-weight: 600; color: #000; }
+.radio-playlist .num { opacity: .6; font-size: .8rem; min-width: 22px; }
+.radio-playlist .tit { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.radio-playlist .dur { opacity: .6; font-size: .8rem; }
+.song-path { display: none; }
+.song-cover { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid var(--primary); }
+.song-cover.default { display: flex; align-items: center; justify-content: center; background: #000; font-size: 1.2rem; }
+.radio-cover-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
+.radio-cover-big { max-width: 180px; max-height: 180px; border-radius: 12px; border: 2px solid var(--primary); box-shadow: 0 4px 12px rgba(255,215,0,.3); }
+
+/* ---------- Carrusel ---------- */
+.carousel-wrap { position: relative; }
+.carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 4px 16px;
+  scrollbar-width: thin;
+}
+.carousel::-webkit-scrollbar { height: 8px; }
+.carousel::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+.carousel-slide {
+  min-width: 240px;
+  max-width: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(255,215,0,.1);
+}
+.carousel-slide img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.carousel-slide .cap { padding: 8px 10px; font-size: .85rem; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carousel-empty { text-align: center; color: #888; padding: 30px 0; }
+
+/* ---------- Galería ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.gallery-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(255,215,0,.1);
+  transition: transform .15s;
+}
+.gallery-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.gallery-card img { width: 100%; height: 190px; object-fit: cover; display: block; cursor: pointer; }
+.gallery-card .meta { padding: 10px 12px; }
+.gallery-card .cap { font-weight: 600; font-size: .9rem; margin: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--primary); }
+.gallery-card .sub { font-size: .78rem; color: #999; margin: 0; }
+
+/* Modal */
+.modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,.9);
+  display: none; align-items: center; justify-content: center; z-index: 100;
+}
+.modal.show { display: flex; }
+.modal img { max-width: 92%; max-height: 82%; border-radius: 8px; border: 2px solid var(--primary); }
+.modal .close {
+  position: absolute; top: 16px; right: 22px; color: var(--primary);
+  font-size: 2rem; cursor: pointer;
+}
+
+/* ---------- Login ---------- */
+.login-box {
+  max-width: 380px;
+  margin: 60px auto;
+  background: #111;
+  border: 2px solid var(--primary);
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(255,215,0,.2);
+}
+.login-box h1 { text-align: center; margin-top: 0; color: var(--primary); }
+form label { display: block; margin-bottom: 4px; font-weight: 600; font-size: .9rem; color: var(--primary); }
+form input[type=text], form input[type=password], form input[type=file] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: .95rem;
+  background: #000;
+  color: var(--primary);
+}
+form input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+form input::placeholder { color: #666; }
+.btn {
+  background: var(--primary);
+  color: #000;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background .15s;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 700;
+}
+.btn:hover { background: var(--accent); color: #000; }
+.btn.accent { background: var(--accent); color: #000; }
+.btn.accent:hover { background: var(--primary); }
+.btn.danger { background: #8b0000; color: var(--primary); }
+.btn.danger:hover { background: #5a0000; }
+.btn.small { padding: 6px 10px; font-size: .8rem; }
+
+/* ---------- Admin ---------- */
+.admin-section {
+  background: #111;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 10px rgba(255,215,0,.08);
+}
+.admin-section h2 { margin-top: 0; font-size: 1.05rem; color: var(--primary); }
+.user-row, .item-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: .9rem; color: #ddd;
+}
+.user-row:last-child, .item-row:last-child { border-bottom: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #000;
+  color: var(--primary);
+  text-align: center;
+  padding: 14px;
+  font-size: .85rem;
+  margin-top: 30px;
+  border-top: 2px solid var(--primary);
+}
+
+/* ============================================
+   Responsive: celulares y tablets
+   ============================================ */
+@media (max-width: 768px) {
+  main { padding: 14px; }
+  h1 { font-size: 1.4rem; }
+
+  /* Nav responsivo */
+  .navbar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+  .nav-links a { padding: 6px 10px; font-size: .85rem; }
+
+  /* Contador */
+  .counter-card { padding: 16px 12px; }
+  .counter-numbers { gap: 6px; }
+  .cnum { min-width: 55px; padding: 8px 4px; }
+  .cnum .cval { font-size: 1.1rem; }
+  .cnum .clab { font-size: .55rem; }
+  .counter-title { font-size: 1rem; }
+  .counter-sub { font-size: .85rem; }
+
+  /* Radio */
+  .radio-player { padding: 14px; }
+  .radio-cover-big { max-width: 120px; max-height: 120px; }
+  .radio-controls button { width: 44px; height: 44px; font-size: 1.1rem; }
+  .radio-playlist li { padding: 7px 8px; font-size: .85rem; }
+  .song-cover { width: 32px; height: 32px; }
+
+  /* Carrusel */
+  .carousel-slide { min-width: 170px; max-width: 170px; }
+  .carousel-slide img { height: 120px; }
+
+  /* Galería */
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .gallery-card img { height: 130px; }
+  .gallery-card .cap { font-size: .8rem; }
+
+  /* Admin */
+  .admin-section { padding: 12px; }
+  .user-row, .item-row { flex-direction: column; align-items: flex-start; gap: 4px; font-size: .8rem; }
+  .btn.small { padding: 5px 8px; }
+
+  /* Login */
+  .login-box { margin: 30px auto; padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .cnum { min-width: 46px; padding: 6px 2px; }
+  .cnum .cval { font-size: .95rem; }
+  .cnum .clab { font-size: .5rem; }
+  .counter-numbers { gap: 4px; }
+  .counter-heart { font-size: 1.8rem; }
+
+  .carousel-slide { min-width: 140px; max-width: 140px; }
+  .carousel-slide img { height: 100px; }
+
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .gallery-card img { height: 110px; }
+  .gallery-card .meta { padding: 6px 8px; }
+  .gallery-card .cap { font-size: .75rem; }
+  .gallery-card .sub { font-size: .68rem; }
+
+  .radio-playlist li { padding: 6px 6px; font-size: .78rem; }
+  .radio-controls button { width: 38px; height: 38px; font-size: 1rem; }
+  .radio-cover-big { max-width: 100px; max-height: 100px; }
+
+  .nav-links a { padding: 5px 8px; font-size: .75rem; }
+  .navbar .brand { font-size: 1.2rem; }
+}
