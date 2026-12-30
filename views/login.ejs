@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: 'Ingresar', path: '/login' }) %>
+<%- include('partials/flash') %>
+
+<div class="login-box">
+  <h1>Ingresar</h1>
+  <form action="/login" method="POST">
+    <label for="username">Nombre de usuario</label>
+    <input type="text" id="username" name="username" placeholder="ej. mama" required autocomplete="username">
+    <label for="password">Clave</label>
+    <input type="password" id="password" name="password" placeholder="Tu clave" required autocomplete="current-password">
+    <button type="submit" class="btn" style="width:100%">Entrar</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('partials/header', { title: 'Galería', path: '/gallery' }) %>
+<%- include('partials/flash') %>
+
+<h1>Galería familiar</h1>
+
+<% if (photos && photos.length) { %>
+  <div class="gallery-grid">
+    <% photos.forEach(function(p) { %>
+      <div class="gallery-card">
+        <img src="/uploads/photos/<%= p.filename %>" alt="<%= p.caption %>" onclick="openModal('/uploads/photos/<%= p.filename %>')">
+        <div class="meta">
+          <p class="cap"><%= p.caption %></p>
+          <p class="sub">Subida por <%= p.uploadedBy %> · <%= new Date(p.createdAt).toLocaleDateString('es') %></p>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } else { %>
+  <div class="carousel-empty">Aún no hay fotos en la galería</div>
+<% } %>
+
+<div class="modal" id="imgModal" onclick="closeModal()">
+  <span class="close" onclick="closeModal(event)">&times;</span>
+  <img id="modalImg" alt="Foto">
+</div>
+
+<script>
+function openModal(src) { document.getElementById('modalImg').src = src; document.getElementById('imgModal').classList.add('show'); }
+function closeModal(e) { if (e) e.stopPropagation(); document.getElementById('imgModal').classList.remove('show'); }
+document.getElementById('imgModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+</script>
+
+<%- include('partials/footer') %>

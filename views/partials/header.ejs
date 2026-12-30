@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Familia' %> - Nuestra Familia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="/">Familia ❤</a>
+      <div class="nav-links">
+        <a href="/" class="<%= (typeof path !== 'undefined' && path === '/') ? 'active' : '' %>">Principal</a>
+        <a href="/gallery" class="<%= (typeof path !== 'undefined' && path === '/gallery') ? 'active' : '' %>">Galería</a>
+        <a href="/baby" class="<%= (typeof path !== 'undefined' && path === '/baby') ? 'active' : '' %>">Nuestro bebé</a>
+        <% if (user) { %>
+          <a href="/admin" class="<%= (typeof path !== 'undefined' && path === '/admin') ? 'active' : '' %>">Administrar</a>
+          <a href="/logout">Salir (<%= user.username %>)</a>
+        <% } else { %>
+          <a href="/login">Ingresar</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main>

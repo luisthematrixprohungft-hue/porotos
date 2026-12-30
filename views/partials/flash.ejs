@@ -1,0 +1,7 @@
+    <% var msgs = []; %>
+    <% if (messages && messages.success) { msgs = msgs.concat(messages.success); } %>
+    <% if (messages && messages.error) { msgs = msgs.concat(messages.error); } %>
+    <% msgs.forEach(function(m) { %>
+      <% var cls = (messages.error && messages.error.indexOf(m) !== -1) ? 'error' : 'success'; %>
+      <div class="flash <%= cls %>"><%= m %></div>
+    <% }); %>

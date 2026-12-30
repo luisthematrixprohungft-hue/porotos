@@ -1,0 +1,118 @@
+<%- include('partials/header', { title: 'Administrar', path: '/admin' }) %>
+<%- include('partials/flash') %>
+
+<h1>Panel familiar</h1>
+
+<div class="admin-section">
+  <h2> Subir canción</h2>
+  <form action="/admin/songs" method="POST" enctype="multipart/form-data">
+    <label for="songFile">Archivo de audio (mp3, wav, ogg)</label>
+    <input type="file" id="songFile" name="song" accept="audio/*" required>
+    <label for="songCover">Carátula de la canción (imagen opcional)</label>
+    <input type="file" id="songCover" name="cover" accept="image/*">
+    <label for="songTitle">Título (opcional)</label>
+    <input type="text" id="songTitle" name="title" placeholder="Nombre de la canción">
+    <button type="submit" class="btn accent">Subir canción</button>
+  </form>
+</div>
+
+<div class="admin-section">
+  <h2> Subir foto</h2>
+  <form action="/admin/photos" method="POST" enctype="multipart/form-data">
+    <label for="photoFile">Imagen</label>
+    <input type="file" id="photoFile" name="photo" accept="image/*" required>
+    <label for="photoCaption">Pie de foto (opcional)</label>
+    <input type="text" id="photoCaption" name="caption" placeholder="Quién es / cuándo fue">
+    <button type="submit" class="btn accent">Subir foto</button>
+  </form>
+</div>
+
+<div class="admin-section">
+  <h2> Subir foto del bebé</h2>
+  <form action="/admin/baby" method="POST" enctype="multipart/form-data">
+    <label for="babyFile">Imagen del bebé</label>
+    <input type="file" id="babyFile" name="babyphoto" accept="image/*" required>
+    <label for="babyCaption">Pie de foto (opcional)</label>
+    <input type="text" id="babyCaption" name="caption" placeholder="Qué hace el bebé">
+    <button type="submit" class="btn accent">Subir foto del bebé</button>
+  </form>
+</div>
+
+<div class="admin-section">
+  <h2> Agregar usuario</h2>
+  <form action="/admin/users" method="POST">
+    <label for="newUser">Nombre de usuario</label>
+    <input type="text" id="newUser" name="username" placeholder="ej. mama" required>
+    <label for="newPass">Clave</label>
+    <input type="password" id="newPass" name="password" placeholder="Clave del usuario" required>
+    <button type="submit" class="btn">Agregar usuario</button>
+  </form>
+</div>
+
+<div class="admin-section">
+  <h2> Usuarios</h2>
+  <% if (users && users.length) { %>
+    <% users.forEach(function(u) { %>
+      <div class="user-row">
+        <span><strong><%= u.username %></strong> · <%= u.role %> · <%= new Date(u.createdAt).toLocaleDateString('es') %></span>
+        <% if (user && user.id !== u.id) { %>
+          <form action="/admin/delete/user/<%= u.id %>" method="POST" onsubmit="return confirm('¿Eliminar usuario <%= u.username %>?')">
+            <button type="submit" class="btn danger small">Eliminar</button>
+          </form>
+        <% } %>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <div class="user-row">Sin usuarios</div>
+  <% } %>
+</div>
+
+<div class="admin-section">
+  <h2> Canciones</h2>
+  <% if (songs && songs.length) { %>
+    <% songs.forEach(function(s) { %>
+      <div class="item-row">
+        <span><%= s.title %> · subida por <%= s.uploadedBy %></span>
+        <form action="/admin/delete/song/<%= s.id %>" method="POST" onsubmit="return confirm('¿Eliminar canción?')">
+          <button type="submit" class="btn danger small">Eliminar</button>
+        </form>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <div class="item-row">Sin canciones</div>
+  <% } %>
+</div>
+
+<div class="admin-section">
+  <h2> Fotos</h2>
+  <% if (gallery && gallery.length) { %>
+    <% gallery.forEach(function(p) { %>
+      <div class="item-row">
+        <span><%= p.caption %> · subida por <%= p.uploadedBy %></span>
+        <form action="/admin/delete/photo/<%= p.id %>" method="POST" onsubmit="return confirm('¿Eliminar foto?')">
+          <button type="submit" class="btn danger small">Eliminar</button>
+        </form>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <div class="item-row">Sin fotos</div>
+  <% } %>
+</div>
+
+<div class="admin-section">
+  <h2> Fotos del bebé</h2>
+  <% if (baby && baby.length) { %>
+    <% baby.forEach(function(p) { %>
+      <div class="item-row">
+        <span><%= p.caption %> · subida por <%= p.uploadedBy %></span>
+        <form action="/admin/delete/babyphoto/<%= p.id %>" method="POST" onsubmit="return confirm('¿Eliminar foto del bebé?')">
+          <button type="submit" class="btn danger small">Eliminar</button>
+        </form>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <div class="item-row">Sin fotos del bebé</div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
